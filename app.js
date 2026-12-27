@@ -94,3 +94,13 @@ async function loadStudioItems(){
   }catch(error){console.warn("Optional studio content unavailable.",error);}
 }
 loadStudioItems();
+
+/* Guided studio helper with transparent, curated responses. */
+const assistantPanel=$("assistantPanel"),assistantLaunch=$("assistantLaunch"),assistantMessages=$("assistantMessages");
+function assistantReply(question){const q=question.toLowerCase();if(/service|offer|what can/.test(q))return "We help with websites, responsive apps, Figma UI/UX, graphic design, CVs, documents, presentations, typing, IT support, website maintenance, AI images and AI video. Browse Services to add items to your enquiry.";if(/quote|price|cost|budget/.test(q))return "Every project is different. Share your requirements and preferred timeline through the enquiry form or WhatsApp and our team can discuss a suitable quote.";if(/time|long|duration|deadline/.test(q))return "Timelines depend on scope and complexity. Tell us your target date and requirements so we can discuss a realistic schedule before work begins.";if(/contact|whatsapp|email|reach/.test(q))return "WhatsApp: +94 70 437 2438 · Email: cyberbugs.work@gmail.com. We would be happy to hear about your project.";if(/image|video|ai/.test(q))return "Our AI creative services include AI-assisted image generation and video concepts. Tell us the style, subject, format and where you plan to use the content.";if(/hello|hi|hey/.test(q))return "Hello! 👋 Tell me what you are planning, or choose a quick question. I can point you to the right service and enquiry channel.";return "Thanks for sharing that. Send your requirements to our team for a useful project-specific answer. WhatsApp: +94 70 437 2438 · Email: cyberbugs.work@gmail.com.";}
+function addAssistantMessage(text,user){const bubble=document.createElement("div");bubble.className="assistant-bubble"+(user?" user":"");bubble.textContent=text;assistantMessages.append(bubble);assistantMessages.scrollTop=assistantMessages.scrollHeight;}
+function askAssistant(question){if(!question.trim())return;addAssistantMessage(question,true);setTimeout(()=>addAssistantMessage(assistantReply(question),false),180);}
+assistantLaunch.addEventListener("click",()=>{assistantPanel.hidden=!assistantPanel.hidden;assistantLaunch.setAttribute("aria-expanded",String(!assistantPanel.hidden));});
+$("assistantClose").addEventListener("click",()=>{assistantPanel.hidden=true;assistantLaunch.setAttribute("aria-expanded","false");});
+$("assistantQuick").querySelectorAll("button").forEach(button=>button.addEventListener("click",()=>askAssistant(button.dataset.question)));
+$("assistantForm").addEventListener("submit",event=>{event.preventDefault();const field=$("assistantText");askAssistant(field.value);field.value="";});
