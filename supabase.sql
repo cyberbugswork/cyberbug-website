@@ -1,0 +1,14 @@
+create table items(id uuid primary key default gen_random_uuid(), kind text not null check(kind in('service','project')), title text not null, description text, price text, image_url text, created_at timestamptz default now());
+create table orders(id uuid primary key default gen_random_uuid(), name text not null check(length(name)<=80), contact text not null check(length(contact)<=120), services text check(length(services)<=1000), message text check(length(message)<=2000), created_at timestamptz default now());
+create table admins(user_id uuid primary key references auth.users on delete cascade);
+alter table items enable row level security; alter table orders enable row level security; alter table admins enable row level security;
+create function is_admin() returns boolean language sql security definer set search_path='' as $$ select exists(select 1 from public.admins where user_id=auth.uid()) $$;
+grant select on items to anon, authenticated; grant insert,update,delete on items to authenticated;
+grant insert on orders to anon, authenticated; grant select,delete on orders to authenticated;
+create policy read_items on items for select using(true);
+create policy admin_items on items for all to authenticated using(is_admin()) with check(is_admin());
+create policy send_order on orders for insert to anon,authenticated with check(true);
+create policy admin_orders on orders for all to authenticated using(is_admin()) with check(is_admin());
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types) values('images','images',true,5242880,array['image/png','image/jpeg','image/webp']);
+create policy admin_images on storage.objects for all to authenticated using(bucket_id='images' and public.is_admin()) with check(bucket_id='images' and public.is_admin());
+insert into items(kind,title) select 'service', unnest(array['Full-stack web development','UI/UX design (Figma)','Responsive websites and web apps','Canva and graphic design','CV and document design','PowerPoint presentations','Typing services','IT support and troubleshooting','Website maintenance and bug fixing','AI image generation','AI video generation']);
