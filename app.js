@@ -91,6 +91,19 @@ async function loadStudioItems(){
       add.addEventListener("click",()=>{selectedServices.has(item.title)?selectedServices.delete(item.title):selectedServices.add(item.title);syncSelectedServices();$("contact").scrollIntoView({behavior:"smooth"});});
       card.append(top,title,desc,add);$("serviceGrid").append(card);
     });
+    const portfolio=$("portfolioGrid");
+    const projectItems=data.filter(item=>item.kind==="project");
+    projectItems.forEach((item,index)=>{
+      const card=document.createElement("article");card.className="portfolio-card";
+      if(item.image_url){const image=document.createElement("img");image.src=item.image_url;image.alt=item.title;image.loading="lazy";card.append(image);}
+      const overlay=document.createElement("div");overlay.className="portfolio-overlay";
+      const label=document.createElement("span");label.textContent="CYBER BUGS PROJECT";
+      const title=document.createElement("h3");title.textContent=item.title;
+      const description=document.createElement("p");description.textContent=item.description||"A project from the Cyber Bugs studio.";
+      overlay.append(label,title,description);card.append(overlay);
+      const number=document.createElement("b");number.className="portfolio-index";number.textContent=String(index+7).padStart(2,"0");card.append(number);
+      portfolio.append(card);
+    });
   }catch(error){console.warn("Optional studio content unavailable.",error);}
 }
 loadStudioItems();
