@@ -61,14 +61,15 @@ $("contactForm").addEventListener("submit",async event=>{
   const url="https://wa.me/"+whatsappNumber+"?text="+text;
   const status=$("formStatus");
   status.textContent="Opening WhatsApp with your enquiry…";
+  // Open synchronously from the form submit gesture so popup blockers do not interfere.
+  const whatsappWindow=window.open(url,"_blank","noopener,noreferrer");
   if(db){
     try{
       const result=await db.from("orders").insert({name,contact,services:service,message});
       if(result.error)console.warn("Enquiry backup was not saved:",result.error.message);
     }catch(error){console.warn("Enquiry backup unavailable.",error);}
   }
-  window.open(url,"_blank","noopener,noreferrer");
-  status.textContent="WhatsApp opened with your enquiry. Please press Send to deliver your message.";
+  status.textContent=whatsappWindow?"WhatsApp opened with your enquiry. Please press Send to deliver your message.":"Please allow pop-ups to open WhatsApp, or use the WhatsApp contact link on this page.";
 });
 
 // Optional Supabase-managed service additions and portfolio projects.
