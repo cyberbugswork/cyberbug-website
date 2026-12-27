@@ -1,13 +1,113 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Cyber Bugs | Web, design, IT and AI services</title>
-<meta name="claude:search" content="Cyber Bugs business website with a 3D animated banner, services you can add to a quote request, and a portfolio. Covers web development, design, IT support and AI media."><link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css">
-<style>.hero{position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden}#c{position:absolute;inset:0;width:100%;height:100%}.hero .w{position:relative;width:100%}.hero p{max-width:30em;color:var(--mute)}
-.rv{opacity:0;transform:translateY(40px) rotateX(12deg);transition:opacity .7s,transform .7s}.rv.on{opacity:1;transform:none}#bar{position:sticky;bottom:env(safe-area-inset-bottom,0px);background:#0d2b5e;padding:12px 20px;z-index:6}
-@media(max-width:700px){#c{opacity:.45}}@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}</style></head><body>
-<header><div class="w"><a href="#"><img src="logo.png" alt="Cyber Bugs"></a><nav><a href="#services">Services</a><a href="#work">Portfolio</a><a href="#order">Order</a></nav></div></header>
-<div class="hero"><canvas id="c"></canvas><div class="w"><h1>Cyber Bugs<br>builds, designs<br>and fixes</h1><p>Websites, apps, graphic design, documents, IT support and AI images and video.</p><a class="btn" href="#services">Choose a service</a></div></div>
-<section id="services"><div class="w"><h2>Services</h2><div class="grid" id="s"></div></div></section>
-<section id="work"><div class="w"><h2>Portfolio</h2><div class="grid" id="p"></div></div></section>
-<section id="order"><div class="w" style="max-width:640px"><h2>Your request</h2><p id="list">No services added yet.</p>
-<form id="f"><input id="n" placeholder="Your name" required maxlength="80"><input id="t" placeholder="WhatsApp number or email" required maxlength="120"><textarea id="m" rows="4" placeholder="Project details" maxlength="2000"></textarea><button class="btn">Send request</button></form><p id="msg" role="status"></p>
-<p>WhatsApp <a href="https://wa.me/94704372438" target="_blank" rel="noopener">+94 70 437 2438</a><br>Email <a href="mailto:cyberbugs.work@gmail.com">cyberbugs.work@gmail.com</a></p></div></section>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script><script src="config.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Cyber Bugs creates modern websites, UI/UX designs, graphics, documents, IT solutions and AI-generated images and videos. Let's build something brilliant.">
+  <meta property="og:title" content="Cyber Bugs — Digital, Design & AI Studio">
+  <meta property="og:description" content="Websites, design, IT support and AI-powered creative services. One studio. Endless possibilities.">
+  <meta property="og:type" content="website">
+  <title>Cyber Bugs — Digital, Design & AI Studio</title>
+  <link rel="icon" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement"><span class="status-dot"></span> YOUR IDEAS, BUILT FOR THE DIGITAL WORLD <span class="announce-right">WEB · DESIGN · IT · AI</span></div>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#home" aria-label="Cyber Bugs home"><span class="brand-mark">C<span>B</span></span><span class="brand-name">CYBER<span>BUGS</span><small>DIGITAL STUDIO</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav">
+        <a href="#services">Services</a><a href="#about">Why Cyber Bugs</a><a href="#work">Our approach</a><a href="#contact" class="nav-cta">Let's talk <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-grid"></div><div class="hero-glow"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR DIGITAL CREATIVE PARTNER</div>
+          <h1>Make your next<br>move <span class="highlight">brilliant.</span></h1>
+          <p class="hero-lead">From standout websites to scroll-stopping visuals and smart AI creations — we turn your ideas into digital experiences that work.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#contact">Start a project <span>↗</span></a><a class="text-link" href="#services">Explore what we do <span>↓</span></a></div>
+          <div class="hero-proof"><div class="proof-avatars"><span>W</span><span>D</span><span>AI</span></div><p><strong>One creative tech studio.</strong><br>All the digital essentials, in one place.</p></div>
+        </div>
+        <div class="hero-art" aria-label="Abstract digital design illustration">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-core"><div class="core-symbol">&lt;<span>/</span>&gt;</div><div class="core-caption">IDEAS INTO<br><b>IMPACT</b></div></div>
+          <div class="float-card float-code"><span class="mini-label">01 / DEVELOPMENT</span><div class="code-lines"><i></i><i></i><i></i><i></i></div><b>Built to perform.</b></div>
+          <div class="float-card float-design"><span class="mini-label">02 / CREATIVE</span><div class="design-swatch"><i></i><i></i><i></i><i></i></div><b>Designed to connect.</b></div>
+          <div class="float-card float-ai"><span class="ai-spark">✳</span><div><span class="mini-label">03 / AI STUDIO</span><b>Imagine more.</b></div></div>
+          <div class="art-index">CB — 001 <span>CREATIVE TECHNOLOGY</span></div>
+        </div>
+      </div>
+      <div class="container hero-bottom"><span>THINK IT. DESIGN IT. BUILD IT.</span><span class="scroll-cue">SCROLL TO EXPLORE <b>↓</b></span></div>
+    </section>
+
+    <section class="services section-pad" id="services">
+      <div class="container">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> WHAT WE CAN DO FOR YOU</div><h2>Everything digital.<br><span class="muted-heading">One smart team.</span></h2></div><p>Whether you're starting from scratch or improving what you already have, get the right skills for your next step.</p></div>
+        <div class="service-filters" role="group" aria-label="Filter services"><button class="filter active" data-filter="all">All services <span>11</span></button><button class="filter" data-filter="web">Web & development</button><button class="filter" data-filter="creative">Design & documents</button><button class="filter" data-filter="tech">IT solutions</button><button class="filter" data-filter="ai">AI studio</button></div>
+        <div class="service-grid" id="serviceGrid">
+          <article class="service-card" data-category="web"><div class="service-top"><span class="service-icon">⌘</span><span class="service-number">01 / WEB</span></div><h3>Full-Stack Web Development</h3><p>Modern, functional websites and web applications built around your goals.</p><button class="service-add" data-service="Full-Stack Web Development">Add to enquiry <span>↗</span></button></article>
+          <article class="service-card" data-category="web"><div class="service-top"><span class="service-icon">▧</span><span class="service-number">02 / WEB</span></div><h3>Responsive Websites & Apps</h3><p>Seamless experiences that look sharp and work beautifully on every screen.</p><button class="service-add" data-service="Responsive Websites & Web Apps">Add to enquiry <span>↗</span></button></article>
+          <article class="service-card" data-category="creative"><div class="service-top"><span class="service-icon">✳</span><span class="service-number">03 / DESIGN</span></div><h3>UI/UX Design in Figma</h3><p>Thoughtful interfaces, intuitive user journeys and polished prototypes.</p><button class="service-add" data-service="UI/UX Design (Figma)">Add to enquiry <span>↗</span></button></article>
+          <article class="service-card" data-category="creative"><div class="service-top"><span class="service-icon">◈</span><span class="service-number">04 / DESIGN</span></div><h3>Canva & Graphic Design</h3><p>Social creatives, branded graphics, posters and visual content that stands out.</p><button class="service-add" data-service="Canva & Graphic Design">Add to enquiry <span>↗</span></button></article>
+          <article class="service-card" data-category="creative"><div class="service-top"><span class="service-icon">▤</span><span class="service-number">05 / DOCUMENTS</span></div><h3>CV, Resume & Documents</h3><p>Professional CVs, resumes and neatly designed business documents.</p><button class="service-add" data-service="CV/Resume & Document Design">Add to enquiry <span>↗</span></button></article>
+          <article class="service-card" data-category="creative"><div class="service-top"><span class="service-icon">▥</span><span class="service-number">06 / DOCUMENTS</span></div><h3>PowerPoint Presentations</h3><p>Clear, compelling presentations with a consistent visual story.</p><button class="service-add" data-service="PowerPoint Presentations">Add to enquiry <span>↗</span></button></article>
+          <article class="service-card" data-category="creative"><div class="service-top"><span class="service-icon">Aa</span><span class="service-number">07 / DOCUMENTS</span></div><h3>Typing & Document Formatting</h3><p>Accurate typing, editing, formatting and document preparation.</p><button class="service-add" data-service="Typing & Document Formatting">Add to enquiry <span>↗</span></button></article>
+          <article class="service-card" data-category="tech"><div class="service-top"><span class="service-icon">⌁</span><span class="service-number">08 / IT</span></div><h3>IT Support & Troubleshooting</h3><p>Practical help diagnosing technical issues and getting things working again.</p><button class="service-add" data-service="IT Support & Troubleshooting">Add to enquiry <span>↗</span></button></article>
+          <article class="service-card" data-category="tech"><div class="service-top"><span class="service-icon">⟳</span><span class="service-number">09 / IT</span></div><h3>Maintenance & Bug Fixing</h3><p>Website updates, fixes, improvements and ongoing technical care.</p><button class="service-add" data-service="Website Maintenance & Bug Fixing">Add to enquiry <span>↗</span></button></article>
+          <article class="service-card service-card-featured" data-category="ai"><div class="service-top"><span class="service-icon">✧</span><span class="service-number">10 / AI STUDIO</span></div><h3>AI Image Generation</h3><p>Original AI-assisted visuals, concepts, product imagery and creative assets.</p><button class="service-add" data-service="AI Image Generation">Add to enquiry <span>↗</span></button></article>
+          <article class="service-card service-card-featured" data-category="ai"><div class="service-top"><span class="service-icon">▶</span><span class="service-number">11 / AI STUDIO</span></div><h3>AI Video Generation</h3><p>Engaging AI-powered video concepts and visual content for your ideas.</p><button class="service-add" data-service="AI Video Generation">Add to enquiry <span>↗</span></button></article>
+        </div>
+        <div class="services-note"><span class="note-star">✳</span> Need something not listed? Tell us what you have in mind — we're happy to discuss it. <a href="#contact">Talk to us ↗</a></div>
+      </div>
+    </section>
+
+    <section class="about-section section-pad" id="about">
+      <div class="container about-layout">
+        <div class="about-visual"><div class="visual-frame"><div class="visual-top"><span>CYBERBUGS / STUDIO</span><span>CREATIVE MODE <i></i></span></div><div class="visual-big">MAKE<br><span>IT</span><br>MATTER<span class="visual-period">.</span></div><div class="visual-bottom"><span>IDEAS HAVE NO LIMITS.</span><span>CB® 2026</span></div></div><div class="visual-stamp">THINK<br>BEYOND<br>THE CODE <b>↗</b></div></div>
+        <div class="about-copy"><div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE ABOUT US</div><h2>Good ideas deserve<br><span class="muted-heading">great execution.</span></h2><p class="about-lead">Cyber Bugs brings technology and creativity together to help people and businesses show up better in the digital world.</p><p>We make the complicated feel simple: clear communication, considered design and practical solutions that help move your project forward.</p>
+          <div class="value-list"><div><span>01</span><p><b>Creative thinking</b><small>Fresh ideas, purposeful design and attention to detail.</small></p></div><div><span>02</span><p><b>Practical technology</b><small>Useful solutions built around real needs.</small></p></div><div><span>03</span><p><b>People-first service</b><small>Friendly collaboration from first message to final delivery.</small></p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="approach section-pad" id="work">
+      <div class="container">
+        <div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> HOW WE WORK</div><h2>Simple process.<br><span class="muted-heading">Solid results.</span></h2></div><p>No confusing process. Just a clear path from your first idea to a finished solution.</p></div>
+        <div class="steps"><article><span class="step-no">01</span><div class="step-icon">↗</div><h3>Tell us your idea</h3><p>Share your goals, requirements and what you'd like to achieve.</p></article><article><span class="step-no">02</span><div class="step-icon">⌕</div><h3>Plan the solution</h3><p>We'll discuss the best approach, scope, timeline and quote.</p></article><article><span class="step-no">03</span><div class="step-icon">✳</div><h3>Make it happen</h3><p>We create, refine and keep you informed as the work progresses.</p></article><article><span class="step-no">04</span><div class="step-icon">✓</div><h3>Ready to launch</h3><p>Review the finished work and get the support you need.</p></article></div>
+      </div>
+    </section>
+
+    <section class="contact-section section-pad" id="contact">
+      <div class="container contact-layout">
+        <div class="contact-copy"><div class="eyebrow"><span class="eyebrow-line"></span> HAVE A PROJECT IN MIND?</div><h2>Let's build<br>something <span class="highlight">great.</span></h2><p>Tell us a little about what you need. We'll get back to you and discuss the next steps.</p>
+          <div class="contact-details"><a href="https://wa.me/94704372438" target="_blank" rel="noopener"><span class="contact-icon">◉</span><span><small>CHAT WITH US ON WHATSAPP</small><b>+94 70 437 2438</b></span><span class="contact-arrow">↗</span></a><a href="mailto:cyberbugs.work@gmail.com"><span class="contact-icon">✉</span><span><small>EMAIL OUR TEAM</small><b>cyberbugs.work@gmail.com</b></span><span class="contact-arrow">↗</span></a></div>
+        </div>
+        <div class="contact-form-wrap"><div class="form-heading"><span>PROJECT ENQUIRY</span><span class="form-required">* REQUIRED FIELDS</span></div>
+          <form id="contactForm">
+            <div class="form-row"><label>Your name *<input id="name" name="name" placeholder="How should we call you?" required maxlength="80"></label><label>Email or WhatsApp *<input id="contactInfo" name="contact" placeholder="Your best contact detail" required maxlength="120"></label></div>
+            <label>What can we help with?<select id="serviceSelect" name="service"><option value="">Choose a service (optional)</option><option>Full-Stack Web Development</option><option>Responsive Websites & Web Apps</option><option>UI/UX Design (Figma)</option><option>Canva & Graphic Design</option><option>CV/Resume & Document Design</option><option>PowerPoint Presentations</option><option>Typing & Document Formatting</option><option>IT Support & Troubleshooting</option><option>Website Maintenance & Bug Fixing</option><option>AI Image Generation</option><option>AI Video Generation</option><option>Something else</option></select></label>
+            <label>Tell us about your project *<textarea id="message" name="message" rows="4" placeholder="A few details about your idea, goals or requirements..." required maxlength="2000"></textarea></label>
+            <button class="button button-primary submit-button" type="submit">Send enquiry on WhatsApp <span>↗</span></button>
+            <p class="form-note" id="formStatus" role="status">Your message will open in WhatsApp so you can send it directly.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-main"><a class="brand footer-brand" href="#home"><span class="brand-mark">C<span>B</span></span><span class="brand-name">CYBER<span>BUGS</span><small>DIGITAL STUDIO</small></span></a><p>Technology meets creativity.<br>Let's make something that matters.</p><a class="footer-top" href="#home">BACK TO TOP ↑</a></div><div class="container footer-bottom"><span>© <span id="year"></span> CYBER BUGS. ALL RIGHTS RESERVED.</span><span>BUILT WITH PURPOSE <b>✳</b></span><span><a href="mailto:cyberbugs.work@gmail.com">GET IN TOUCH ↗</a></span></div></footer>
+  <a class="whatsapp-float" href="https://wa.me/94704372438?text=Hello%20Cyber%20Bugs%2C%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" aria-label="Chat with Cyber Bugs on WhatsApp"><span>◉</span> Let's chat</a>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script><script src="app.js"></script>
+</body>
+</html>
