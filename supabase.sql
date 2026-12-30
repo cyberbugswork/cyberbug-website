@@ -29,6 +29,7 @@ create table if not exists public.admins (
 alter table public.items add column if not exists is_published boolean not null default true;
 alter table public.items add column if not exists is_featured boolean not null default false;
 alter table public.orders add column if not exists status text not null default 'new';
+alter table public.orders add column if not exists website text not null default '';
 alter table public.orders add column if not exists source text not null default 'website';
 alter table public.orders add column if not exists updated_at timestamptz not null default now();
 alter table public.items enable row level security;
