@@ -36,3 +36,32 @@ input:focus,textarea:focus,select:focus{border-color:#80966b!important;outline:n
 h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.045em}
 .badge,.status-badge{border-radius:2px}
 .admin-logo,.login-logo-image{filter:none}
+
+
+/* Matching editorial admin refinement */
+:root{--bg:#f8f7f3;--panel:#fff;--panel2:#efeee8;--ink:#20251f;--muted:#73796f;--line:rgba(35,43,36,.14);--lime:#899778;--cyan:#879b8d}
+body{background:#f8f7f3;color:#20251f;font-family:'DM Sans',sans-serif}
+.sidebar{background:#29342b;color:#f3f2e9}
+.sidebar-brand,.admin-brand{color:#f3f2e9}
+.side-link{border-radius:0;color:#cbd0c4;transition:background .2s,color .2s}
+.side-link.active,.side-link:hover{background:rgba(233,237,226,.12);color:#fff}
+.admin-main{background:#f8f7f3}
+.admin-topbar{border-bottom:1px solid var(--line)}
+.admin-topbar h1,.welcome-banner h2,.view-heading h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.035em}
+.welcome-banner{border-radius:0;background:#e8ebe2;color:#263128;border:1px solid var(--line);box-shadow:none}
+.welcome-banner p,.welcome-banner small{color:#667064}
+.banner-orbit{opacity:.16}
+.stat-card,.admin-box,.managed-card,.inquiry-card{background:#fff;border:1px solid var(--line);border-radius:0;box-shadow:none;color:#20251f}
+.stat-card>b{color:#29372c}
+.stat-card>span,.stat-card small,.managed-card p,.inquiry-meta{color:#73796f}
+button,.side-link,.inquiry-actions a{border-radius:0}
+.admin-primary,.button-primary{background:#29372c;color:#f8f7f3;border-radius:0}
+.admin-primary:hover,.button-primary:hover{background:#435342}
+input,textarea,select{background:#fff!important;color:#20251f!important;border:1px solid var(--line)!important;border-radius:0!important}
+input:focus,textarea:focus,select:focus{border-color:#899778!important;outline:none}
+.managed-card img{filter:saturate(.75)}
+.managed-card small{color:#78866b}
+.inquiry-status{border-radius:0;background:#f8f7f3;color:#29342b}
+.notice{border-radius:0;background:#edf0e8;border:1px solid #cbd4c1;color:#354333}
+.empty-state{color:#7b8177}
+@media(max-width:720px){.sidebar{background:#29342b}.side-link.active,.side-link:hover{background:rgba(233,237,226,.12)}}
