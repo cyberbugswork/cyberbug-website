@@ -32,6 +32,8 @@ alter table public.orders add column if not exists status text not null default 
 alter table public.orders add column if not exists website text not null default '';
 alter table public.orders add column if not exists source text not null default 'website';
 alter table public.orders add column if not exists updated_at timestamptz not null default now();
+alter table public.orders drop constraint if exists orders_status_check;
+alter table public.orders add constraint orders_status_check check (status in ('new','contacted','in_progress','completed','archived'));
 alter table public.items enable row level security;
 alter table public.orders enable row level security;
 alter table public.admins enable row level security;
