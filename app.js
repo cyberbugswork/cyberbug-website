@@ -54,6 +54,7 @@ $("contactForm").addEventListener("submit",async event=>{
   const service=$("serviceSelect").value||[...selectedServices].join(", ")||"Not specified";
   const message=$("message").value.trim();
   if(!name||!contact||!message)return;
+  if($("website")&&$("website").value.trim())return;
   const text="Hello Cyber Bugs!%0A%0AName: "+encodeURIComponent(name)+
     "%0AContact: "+encodeURIComponent(contact)+
     "%0AService: "+encodeURIComponent(service)+
@@ -65,7 +66,7 @@ $("contactForm").addEventListener("submit",async event=>{
   const whatsappWindow=window.open(url,"_blank","noopener,noreferrer");
   if(db){
     try{
-      const result=await db.from("orders").insert({name,contact,services:service,message});
+      const result=await db.from("orders").insert({name,contact,services:service,message,website:""});
       if(result.error)console.warn("Enquiry backup was not saved:",result.error.message);
     }catch(error){console.warn("Enquiry backup unavailable.",error);}
   }
