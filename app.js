@@ -77,7 +77,7 @@ $("contactForm").addEventListener("submit",async event=>{
 async function loadStudioItems(){
   if(!db)return;
   try{
-    const {data,error}=await db.from("items").select("*").order("created_at");
+    const {data,error}=await db.from("items").select("*").eq("is_published",true).order("created_at");
     if(error||!Array.isArray(data))return;
     const known=new Set([...document.querySelectorAll(".service-card h3")].map(el=>el.textContent.trim().toLowerCase()));
     data.filter(item=>item.kind==="service"&&item.title&&!known.has(item.title.trim().toLowerCase())).forEach(item=>{
@@ -94,7 +94,7 @@ async function loadStudioItems(){
     });
     const portfolio=$("portfolioGrid");
     const projectItems=data.filter(item=>item.kind==="project");
-    projectItems.forEach((item,index)=>{
+    if(portfolio)projectItems.forEach((item,index)=>{
       const card=document.createElement("article");card.className="portfolio-card";
       if(item.image_url){const image=document.createElement("img");image.src=item.image_url;image.alt=item.title;image.loading="lazy";card.append(image);}
       const overlay=document.createElement("div");overlay.className="portfolio-overlay";
