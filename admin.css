@@ -17,3 +17,22 @@ body{background:radial-gradient(ellipse at 82% 0%,#14273a 0,transparent 38%),#08
 
 .admin-logo{width:42px;height:42px;object-fit:contain;display:block;flex:0 0 auto}
 .login-logo-image{width:82px;height:82px;object-fit:contain;display:block;filter:drop-shadow(0 12px 28px #0006)}
+
+
+/* Cyber Bugs admin — clean editorial console */
+:root{--bg:#f7f6f2;--panel:#fff;--panel2:#efeee8;--ink:#202820;--muted:#737b70;--line:rgba(32,45,34,.14);--lime:#80966b;--cyan:#8da69b}
+body{background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+.admin-shell,.dashboard-shell{background:var(--bg)}
+.admin-sidebar,.sidebar{background:#202820;color:#f2f3ed;border-right:0}
+.admin-sidebar a,.sidebar a{color:#c3cbbd}
+.admin-sidebar a.active,.sidebar a.active{background:rgba(224,235,214,.1);color:#e0ead4;border-radius:2px}
+.admin-main,.dashboard-main{background:var(--bg)}
+.admin-header,.topbar{background:#f7f6f2;border-bottom:1px solid var(--line)}
+.admin-card,.stat-card,.panel,.inquiry-card,.content-card{background:#fff;border:1px solid var(--line);border-radius:3px;box-shadow:none;color:#202820}
+button,.btn,.primary-button{border-radius:3px}
+button.primary,.btn-primary,.primary-button{background:#273629;color:#f7f6f2}
+input,textarea,select{background:#fff!important;color:#202820!important;border:1px solid rgba(32,45,34,.2)!important;border-radius:2px!important}
+input:focus,textarea:focus,select:focus{border-color:#80966b!important;outline:none}
+h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-.045em}
+.badge,.status-badge{border-radius:2px}
+.admin-logo,.login-logo-image{filter:none}
